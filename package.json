@@ -1,0 +1,22 @@
+{
+  "name": "warekiinput",
+  "version": "1.0.0",
+  "description": "和暦でも西暦でも打てる日付入力欄",
+  "main": "warekiinput.js",
+  "unpkg": "warekiinput.min.js",
+  "jsdelivr": "warekiinput.min.js",
+  "files": [
+    "warekiinput.js",
+    "warekiinput.min.js"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/monou-jp/warekiinput.git"
+  },
+  "homepage": "https://monou-jp.github.io/warekiinput/",
+  "author": "門王 (https://monou.jp)",
+  "license": "BSD-3-Clause"
+}
