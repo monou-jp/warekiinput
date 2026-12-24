@@ -1,3 +1,11 @@
 * text=auto eol=lf
 *.bat text eol=crlf
 *.png binary
+*.jpg binary
+
+# ビルドで作るファイルは差分の表示を省く
+dist/** linguist-generated=true
+docs/warekiinput.js linguist-generated=true
+docs/warekiinput.min.js linguist-generated=true
+dist/warekiinput.min.js -diff
+docs/warekiinput.min.js -diff

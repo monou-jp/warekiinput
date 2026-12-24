@@ -1,62 +1,427 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WarekiInput | 和暦でも西暦でも打てる日付入力欄</title><meta name="description" content="「R8.12.23」「S60/4/1」「19850401」のどれで打っても、同じ日付として受け取ります。サーバには 2026-12-23 の形で送るので、受け取る側の変更はいりません。"><link rel="canonical" href="https://monou-jp.github.io/warekiinput/">
-<meta property="og:type" content="website"><meta property="og:title" content="WarekiInput | 和暦でも西暦でも打てる日付入力欄"><meta property="og:description" content="「R8.12.23」「S60/4/1」「19850401」のどれで打っても、同じ日付として受け取ります。サーバには 2026-12-23 の形で送るので、受け取る側の変更はいりません。"><meta property="og:url" content="https://monou-jp.github.io/warekiinput/"><meta property="og:image" content="https://monou-jp.github.io/warekiinput/img/og.png"><meta name="twitter:card" content="summary_large_image">
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WarekiInput | 和暦でも西暦でも打てる日付入力欄</title>
+<meta name="description" content="「R8.12.23」「S60/4/1」「19850401」のどれで打っても、同じ日付として受け取る日付入力欄。サーバには 2026-12-23 の形で送るので、受け取る側の変更はいりません。依存ライブラリなし・1ファイル。">
+<link rel="canonical" href="https://monou-jp.github.io/warekiinput/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="WarekiInput | 和暦でも西暦でも打てる日付入力欄">
+<meta property="og:description" content="「R8.12.23」「S60/4/1」「19850401」のどれで打っても、同じ日付として受け取ります。サーバには 2026-12-23 の形で送ります。">
+<meta property="og:url" content="https://monou-jp.github.io/warekiinput/">
+<meta property="og:image" content="https://monou-jp.github.io/warekiinput/img/og.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b5c7a'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'%3E和%3C/text%3E%3C/svg%3E">
 <style>
-:root{--ink:#1b2a36;--sub:#526371;--line:#d3dbe2;--soft:#f3f6f8;--key:#0b5c7a}*{box-sizing:border-box}html{scroll-padding-top:1rem}
-body{margin:0;color:var(--ink);background:#fff;font:16px/1.8 "Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif}.w{max-width:72rem;margin:0 auto;padding:0 1.25rem}
-.top{background:var(--key);color:#fff;padding:2.75rem 0 2.25rem}.top h1{margin:0;font:700 2.5rem/1.2 Consolas,Menlo,monospace}.top p{margin:.6rem 0 0;max-width:46em}.top .t{font-size:1.2rem;font-weight:700}.top .meta{font-size:.92rem;opacity:.9}.top nav{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem}.top a{color:#fff}
-.lay{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:2.5rem}.toc{position:sticky;top:1rem;align-self:start;margin-top:3rem;display:flex;flex-direction:column;gap:.35rem;font-size:.95rem}.toc a,main a,footer a{color:var(--key)}.toc a{text-decoration:none}.toc a:hover{text-decoration:underline}
-h2{font-size:1.45rem;line-height:1.4;margin:3rem 0 .9rem}li{margin:.3rem 0}pre{margin:0;padding:.8rem 1rem;background:#16222c;color:#e8eef3;overflow:auto;border-radius:.45rem;font:.88rem/1.7 Consolas,Menlo,monospace}code{font-family:Consolas,Menlo,monospace}:not(pre)>code{background:var(--soft);padding:.1em .35em;border-radius:.25em;overflow-wrap:anywhere}
-.scroll,.shot{overflow-x:auto}.flow{width:100%;min-width:42rem;display:block}figure{margin:0 0 2rem}figcaption{font-weight:700;margin-bottom:.5rem}.shot img{display:block;max-width:100%;height:auto}
-dl{margin:0;border-top:1px solid var(--line)}dl div{display:grid;grid-template-columns:14rem 1fr;gap:1rem;padding:.65rem 0;border-bottom:1px solid var(--line)}dt{font-weight:700}dd{margin:0}.cmds p{margin:0 0 .3rem}.cmds>div{margin-bottom:1.1rem}
-footer{margin-top:4rem!important;padding-top:1.5rem!important;padding-bottom:2.5rem!important;border-top:1px solid var(--line);color:var(--sub)}a:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
-@media(max-width:52rem){.lay{display:block}.toc{position:static;margin-top:1.5rem;flex-direction:row;flex-wrap:wrap;gap:.3rem 1rem}dl div{grid-template-columns:1fr;gap:0}.shot img{max-width:none;width:46rem}.top h1{font-size:2rem}}
-.demo{border:1px solid var(--line);border-radius:.5rem;margin:0 0 1.5rem;overflow:hidden}.demo>div{padding:1.25rem}.demo>.live{border-top:1px solid var(--line)}
-.demo p{margin:.2rem 0 .8rem}.demo>div>:last-child{margin-bottom:0}
-table{border-collapse:collapse;width:100%;font-size:.95rem;margin:0 0 1rem}th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}th{background:var(--soft)}
-.scroll{overflow-x:auto}.live label{display:block;margin:0 0 .8rem;font-weight:700}.live input:not([type=checkbox]):not([type=file]):not([type=hidden]):not(.warekiinput-pick),.live textarea,.live select{display:block;width:100%;max-width:26rem;font:inherit;padding:.45rem .6rem;border:1px solid #8a95a3;border-radius:.35rem;background:#fff;color:inherit}
-.live input,.live textarea,.live select{font-weight:400!important}.chips{margin-top:.9rem}.live textarea{max-width:none}.live fieldset{border:1px solid var(--line);border-radius:.35rem;margin:0 0 .8rem}.live fieldset label{display:inline-block;font-weight:400;margin-right:1rem}
-.live [aria-invalid=true]{border-color:#b3261e!important}
-.live>button,.live form>button,.ctl button,.chips button{font:inherit;padding:.4rem 1rem;border:1px solid var(--key);background:var(--key);color:#fff;border-radius:.35rem;cursor:pointer;margin:0 .3rem .4rem 0}.chips button,.ctl button{background:#fff;color:var(--key)}
-button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
-.ctl{display:flex;flex-wrap:wrap;gap:.3rem 1rem;align-items:end;margin-top:1rem!important}.ctl label{margin:0}.err{color:#b3261e;font-weight:700}
-output{display:block;white-space:pre-wrap;font-family:Consolas,Menlo,monospace;font-size:.9rem}
-.sheet{border:1px dashed var(--line);padding:1rem;margin-top:.8rem}
-.demo pre{border-radius:0}.start li{margin:.8rem 0}
-.demo h3{font-size:1.15rem;margin:0 0 .3rem}.demo .flow{min-width:0}.live .sheet button,.live li button{font:inherit;padding:.25rem .8rem;border:1px solid var(--key);background:#fff;color:var(--key);border-radius:.35rem;cursor:pointer}
-.top h1{font-family:inherit}.shot.js img{border:1px solid var(--line);border-radius:.5rem}.shot.js img{max-width:100%;width:auto}</style>
-<script>document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){var b=document.getElementById('b'),o=document.getElementById('o'),f=document.getElementById('f');function s(){o.textContent='birth='+(new FormData(f).get('birth')||'')}
-b.addEventListener('warekiinput:change',s);document.querySelectorAll('[data-v]').forEach(function(x){x.onclick=function(){WarekiInput.mount(b).setValue(x.dataset.v);s()}});s()},0)});</script>
-<script src="warekiinput.js" defer></script></head><body>
-<header class="top"><div class="w"><h1>WarekiInput</h1><p class="t">和暦でも西暦でも打てる日付入力欄</p><p>「R8.12.23」「S60/4/1」「19850401」のどれで打っても、同じ日付として受け取ります。サーバには 2026-12-23 の形で送るので、受け取る側の変更はいりません。</p><p class="meta">依存ライブラリなし / 1ファイル（圧縮版 約10KB） / BSD 3-Clause</p><nav><a href="#demo">この場で試す</a><a href="https://github.com/monou-jp/warekiinput">GitHub</a><a href="warekiinput.min.js" download>圧縮版をダウンロード</a></nav></div></header>
-<div class="w lay"><nav class="toc" aria-label="目次"><a href="#use">こんなときに</a><a href="#flow">使い方の流れ</a><a href="#demo">試す</a><a href="#screen">画面の例</a><a href="#feat">できること</a><a href="#start">導入のしかた</a><a href="#options">指定できる項目</a><a href="#api">JavaScript から使う</a><a href="#notes">注意点</a><a href="#env">動作環境</a></nav><main>
-<h2 id="use">こんなときに</h2><ul><li>生年月日を、和暦で打つ人と西暦で打つ人がいる</li><li>保険証や申請書の和暦を、そのまま打ち込みたい</li><li>カレンダーで何十年も前までさかのぼるのが大変</li><li>「平成35年」と書かれた古い書類を扱う</li></ul>
-<h2 id="flow">使い方の流れ</h2><div class="scroll"><img class="flow" src="img/flow.svg" alt="読み込む（warekiinput.js を置き、script を1行足す） → 印を付ける（input に data-warekiinput と書く） → そのまま送信（送られる値は 2026-12-23 の形にそろう）"></div>
-<h2 id="demo">試す</h2><section class="demo"><div><h3>生年月日</h3><p>和暦・西暦のどちらでも打てます。欄を離れると形が整います。</p></div><div class="live"><form id="f"><label for="b">生年月日</label>
-  <input id="b" name="birth" data-warekiinput data-age data-max="today" value="S60.4.1"></form>
-<div class="chips"><button type="button" data-v="R8.12.23">R8.12.23</button><button type="button" data-v="19850401">19850401</button><button type="button" data-v="3600401">3600401</button><button type="button" data-v="昭和六十年四月一日">漢数字</button><button type="button" data-v="S64.1.8">S64.1.8（期間外）</button><button type="button" data-v="85/4/1">85/4/1（あいまい）</button></div><p>送信される値: <code id="o"></code></p></div><pre><code>&lt;form id=&quot;f&quot;&gt;&lt;label for=&quot;b&quot;&gt;生年月日&lt;/label&gt;
-  &lt;input id=&quot;b&quot; name=&quot;birth&quot; data-warekiinput data-age data-max=&quot;today&quot; value=&quot;S60.4.1&quot;&gt;&lt;/form&gt;</code></pre></section>
-<section class="demo"><div><h3>平成のままの期限を読む</h3><p>古い書類にある「平成35年」を、そのまま換算します。</p></div><div class="live"><label for="k">有効期限</label>
-<input id="k" name="limit" data-warekiinput data-format="short" data-overflow="convert" value="平成35年3月31日">
-</div><pre><code>&lt;label for=&quot;k&quot;&gt;有効期限&lt;/label&gt;
-&lt;input id=&quot;k&quot; name=&quot;limit&quot; data-warekiinput data-format=&quot;short&quot; data-overflow=&quot;convert&quot; value=&quot;平成35年3月31日&quot;&gt;</code></pre></section>
+:root{
+  --ink:#1b2a36;--sub:#526371;--line:#d3dbe2;--soft:#f3f6f8;--paper:#fff;--key:#0b5c7a;--key-soft:#eef5f8;--code-bg:#16222c;--code-ink:#e8eef3;--err:#b3261e;
+  --warekiinput-border:#8a95a3;--warekiinput-btn-bg:#fff;--warekiinput-btn-color:#1c2733;--warekiinput-hint:#44515f;--warekiinput-error:#b3261e;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ink:#e4ebf0;--sub:#a5b4c0;--line:#33424e;--soft:#1d2a34;--paper:#121b22;--key:#5fb3d3;--key-soft:#18303c;--code-bg:#0b1218;--code-ink:#e8eef3;--err:#ff8a80;
+    --warekiinput-border:#5d6d7a;--warekiinput-btn-bg:#1d2a34;--warekiinput-btn-color:#e4ebf0;--warekiinput-hint:#a5b4c0;--warekiinput-error:#ff8a80;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:1rem;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.85 "Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif}
+a{color:var(--key)}
+code,pre{font-family:Consolas,Menlo,"Courier New",monospace}
+:not(pre)>code{background:var(--soft);padding:.1em .35em;border-radius:.25em;overflow-wrap:anywhere;font-size:.92em}
+pre{margin:0 0 1rem;padding:.9rem 1.1rem;background:var(--code-bg);color:var(--code-ink);overflow:auto;border-radius:.5rem;font-size:.88rem;line-height:1.7}
+.w{max-width:68rem;margin:0 auto;padding:0 1rem}
+:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
 
-<h2 id="screen">画面の例</h2><figure><figcaption>読み取れたとき</figcaption><div class="shot js"><img src="img/ok.png" alt="読み取れたとき" loading="lazy"></div></figure><figure><figcaption>存在しない日付のとき</figcaption><div class="shot js"><img src="img/error.png" alt="存在しない日付のとき" loading="lazy"></div></figure>
-<h2 id="feat">できること</h2><ul><li>和暦・西暦・漢数字・全角・7桁コード（5081223）を読める</li><li>改元日の境目を確認し、昭和64年1月8日のような日付は正しい候補を出す</li><li>「平成35年」のような期間外の年は、エラーか換算かを選べる</li><li>「85/4/1」のようなあいまいな入力は、勝手に決めずに聞き返す</li><li>曜日・西暦と和暦・満年齢を、欄の下に表示</li><li>カレンダーからも選べる。↑↓キーで1日ずつ動かせる</li><li>「今日」「昨日」も使える</li></ul>
-<h2 id="start">導入のしかた</h2><ol class="start"><li><a href="warekiinput.min.js" download>warekiinput.min.js</a> をダウンロードして、サイトの中に置く</li><li>HTML に次のように書く（ファイル名は、置いたものに合わせる）</li></ol><pre class="solo"><code>&lt;input name=&quot;birth&quot; data-warekiinput data-age data-max=&quot;today&quot; value=&quot;1985-04-01&quot;&gt;
+/* ヘッダー */
+.hero{position:relative;color:#fff;background:#0b3446 url(img/hero.jpg) center/cover;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(6,40,56,.97) 0%,rgba(6,40,56,.9) 55%,rgba(6,40,56,.6) 100%)}
+.hero .w{position:relative;padding-top:3.5rem;padding-bottom:3rem}
+.hero h1{margin:0;font:800 clamp(2.4rem,7vw,3.6rem)/1.1 "Segoe UI","Helvetica Neue",sans-serif;letter-spacing:-.02em}
+.hero .lead{font-size:clamp(1.2rem,3.5vw,1.6rem);font-weight:700;margin:.8rem 0 .6rem;line-height:1.5}
+.hero p{max-width:40em;margin:.4rem 0}
+.hero .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0}
+.hero .chips span{font:600 .95rem/1 Consolas,Menlo,monospace;border:1.5px solid rgba(255,255,255,.5);border-radius:99px;padding:.45rem .8rem}
+.cta{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem}
+.cta a{display:inline-block;padding:.65rem 1.3rem;border-radius:.45rem;text-decoration:none;font-weight:700;border:2px solid #fff;color:#fff}
+.cta a.primary{background:#fff;color:#0b4a63}
+.hero .meta{font-size:.9rem;opacity:.85;margin-top:1.2rem}
+.credit{position:absolute;right:.8rem;bottom:.4rem;font-size:.75rem;opacity:.75;margin:0}
+.credit a{color:#fff}
 
-&lt;script src=&quot;warekiinput.js&quot; defer&gt;&lt;/script&gt;
-&lt;!-- 送信される値: birth=1985-04-01 --&gt;</code></pre>
-<p>ファイルを置かずに、CDN から読み込むこともできます。業務システムや、外部に接続できない環境では、ファイルを置く方法を使ってください。</p><pre class="solo"><code>&lt;script src=&quot;https://cdn.jsdelivr.net/gh/monou-jp/warekiinput@1.0.0/warekiinput.min.js&quot; defer&gt;&lt;/script&gt;</code></pre>
-<h2 id="options">指定できる項目</h2><div class="scroll"><table><thead><tr><th>指定</th><th>既定値</th><th>内容</th></tr></thead><tbody><tr><td><code>data-format</code></td><td><code>wareki</code></td><td>欄での表示。<code>wareki</code>（令和8年12月23日） <code>short</code>（R8.12.23） <code>slash</code> <code>kanji</code> <code>iso</code> <code>code</code></td></tr><tr><td><code>data-submit</code></td><td><code>iso</code></td><td>送信する形。上と同じものを選べる</td></tr><tr><td><code>data-min</code> / <code>data-max</code></td><td>なし</td><td><code>2026-01-01</code> の形か <code>today</code></td></tr><tr><td><code>data-overflow</code></td><td><code>suggest</code></td><td><code>convert</code>: 平成35年などを、そのまま正しい年に換算する</td></tr><tr><td><code>data-no-year</code></td><td><code>error</code></td><td><code>current</code>: 月日だけの入力を今年とみなす</td></tr><tr><td><code>data-age</code></td><td><code>false</code></td><td>満年齢を出す</td></tr><tr><td><code>data-picker</code> / <code>data-hint</code></td><td><code>true</code></td><td><code>false</code> でカレンダーのボタン・補足を出さない</td></tr></tbody></table></div>
-<h2 id="api">JavaScript から使う</h2><pre class="solo"><code>WarekiInput.parse(&#x27;S60.4.1&#x27;);              // { ok: true, iso: &#x27;1985-04-01&#x27;, era: &#x27;昭和&#x27; }
-WarekiInput.parse(&#x27;S64.1.8&#x27;);              // { ok: false, code: &#x27;era-range&#x27;, suggestion: &#x27;1989-01-08&#x27;, ... }
-WarekiInput.format(&#x27;2026-12-23&#x27;, &#x27;short&#x27;); // &#x27;R8.12.23&#x27;
-WarekiInput.age(&#x27;1985-04-01&#x27;);             // 満年齢
+/* 本文 */
+.lay{display:grid;grid-template-columns:12rem minmax(0,1fr);gap:2.5rem}
+.toc{position:sticky;top:1rem;align-self:start;margin-top:2.6rem;display:flex;flex-direction:column;gap:.3rem;font-size:.93rem}
+.toc a{text-decoration:none}.toc a:hover{text-decoration:underline}
+main{min-width:0;padding-bottom:2rem}
+h2{font-size:1.55rem;line-height:1.4;margin:3.2rem 0 1rem;padding-bottom:.4rem;border-bottom:2px solid var(--line)}
+h3{font-size:1.12rem;margin:1.8rem 0 .5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
+.card{border:1px solid var(--line);border-radius:.6rem;padding:1rem 1.1rem;background:var(--paper)}
+.card h3{margin:0 0 .35rem;font-size:1.05rem;color:var(--key)}
+.card p{margin:0;font-size:.95rem}
+.card .before{display:block;color:var(--sub);font-size:.88rem;margin-bottom:.3rem}
+img.fig{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:.5rem;background:#fff}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:0 0 1rem}
+th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--soft);white-space:nowrap}
+td code{white-space:nowrap}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:1.2rem}
+.shots figure{margin:0}
+.shots figcaption{font-weight:700;margin-bottom:.4rem}
+.shots figcaption small{display:block;font-weight:400;color:var(--sub)}
+.shots img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:.5rem;background:#fff}
+.note{border-left:4px solid var(--key);background:var(--key-soft);padding:.7rem 1rem;border-radius:0 .4rem .4rem 0;margin:1rem 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin:0 0 1.4rem}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:.1rem;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--key);color:var(--paper);font-weight:700;text-align:center;line-height:1.8rem}
+details{border:1px solid var(--line);border-radius:.5rem;padding:.6rem 1rem;margin:0 0 .6rem}
+summary{cursor:pointer;font-weight:700}
+details p{margin:.5rem 0 .2rem}
 
-input.addEventListener(&#x27;warekiinput:change&#x27;, e =&gt; console.log(e.detail.iso));
-WarekiInput.mount(input).setValue(&#x27;2026-12-23&#x27;);</code></pre><p>7桁コードの先頭は、1=明治、2=大正、3=昭和、4=平成、5=令和です。</p>
-<h2 id="notes">注意点</h2><ul><li>元の <code>name</code> は隠し項目に移します。JavaScriptから値を取るときは、<code>warekiinput:change</code> か <code>FormData</code> を使ってください。</li><li><strong>1873年（明治6年）1月1日より前には対応していません。</strong> 旧暦のため、月日をそのまま西暦にできないためです。</li><li>改元の当日は、明治45年7月30日と大正元年7月30日のように、両方の書き方を受け付けます。</li><li>満年齢は誕生日の当日に加算します。法律上の年齢計算（前日の終わりに加算）が必要な手続きでは、別に確認してください。</li><li>サーバ側でも日付のチェックを行ってください。</li></ul>
-<h2 id="env">動作環境</h2><p>Chrome・Edge・Firefox・Safari の最近の版を想定しています。Internet Explorer では動きません。動作確認は Chromium で行っています。ほかのブラウザで使う場合は、公開前に確認してください。</p>
-</main></div><footer class="w"><p>BSD 3-Clause License / 制作: <a href="https://monou.jp">門王</a></p></footer></body></html>
+/* デモ */
+.demo{border:1px solid var(--line);border-radius:.6rem;overflow:hidden;margin:0 0 1.5rem}
+.demo .live{padding:1.2rem}
+.demo label{display:block;font-weight:700;margin:0 0 .35rem}
+.demo input:not([type=hidden]):not(.warekiinput-pick){font:inherit;padding:.45rem .65rem;border:1px solid var(--warekiinput-border);border-radius:.35rem;background:var(--paper);color:var(--ink);width:20rem;max-width:100%}
+.demo input[aria-invalid=true]{border-color:var(--err)}
+.demo .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.2rem}
+.try{display:flex;flex-wrap:wrap;gap:.4rem;margin:.9rem 0 .2rem}
+.try button{font:inherit;font-size:.88rem;padding:.25rem .75rem;border:1px solid var(--key);background:transparent;color:var(--key);border-radius:99px;cursor:pointer}
+.try button:hover{background:var(--key-soft)}
+.out{font:.85rem/1.6 Consolas,Menlo,monospace;background:var(--code-bg);color:var(--code-ink);border-radius:.45rem;padding:.8rem 1rem;white-space:pre-wrap;margin:0;min-height:100%;overflow:auto}
+.out b{color:#ffd479;font-weight:400}
+.demo pre{border-radius:0;margin:0}
+.demo .opts{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin-top:.9rem;font-size:.9rem}
+.demo .opts label{display:inline;font-weight:400;margin:0}
+.demo select{font:inherit;font-size:.9rem;padding:.15rem .3rem;border:1px solid var(--line);border-radius:.3rem;background:var(--paper);color:var(--ink)}
+
+footer{border-top:1px solid var(--line);color:var(--sub);padding:1.5rem 0 2.5rem;font-size:.9rem}
+footer p{margin:.2rem 0}
+
+@media (max-width:56rem){
+  .lay{display:block}
+  .toc{position:static;margin-top:1.5rem;flex-direction:row;flex-wrap:wrap;gap:.2rem 1rem}
+  .demo .row{grid-template-columns:1fr}
+}
+</style>
+<script src="warekiinput.min.js" defer></script>
+</head>
+<body>
+
+<header class="hero">
+  <div class="w">
+    <h1>WarekiInput</h1>
+    <p class="lead">和暦でも西暦でも打てる日付入力欄</p>
+    <p>「R8.12.23」「S60/4/1」「19850401」のどれで打っても、同じ日付として受け取ります。サーバには <code style="background:rgba(255,255,255,.15);color:#fff">2026-12-23</code> の形で送るので、受け取る側の変更はいりません。</p>
+    <div class="chips" aria-label="入力できる例"><span>R8.12.23</span><span>令和8年12月23日</span><span>S60/4/1</span><span>19850401</span><span>3600401</span><span>令和八年十二月二十三日</span><span>今日</span></div>
+    <div class="cta">
+      <a class="primary" href="#demo">この場で試す</a>
+      <a href="#start">導入のしかた</a>
+      <a href="https://github.com/monou-jp/warekiinput">GitHub</a>
+    </div>
+    <p class="meta">依存ライブラリなし ／ 1ファイル（圧縮版 約13KB・gzip 約6KB） ／ BSD 3-Clause License</p>
+  </div>
+  <p class="credit">Photo: <a href="https://unsplash.com/@kellysikkema?utm_source=warekiinput&amp;utm_medium=referral">Kelly Sikkema</a> / <a href="https://unsplash.com/photos/tax-forms-and-coffee-on-desk-8DEDp6S93Po?utm_source=warekiinput&amp;utm_medium=referral">Unsplash</a></p>
+</header>
+
+<div class="w lay">
+<nav class="toc" aria-label="目次">
+  <a href="#what">どんなものか</a>
+  <a href="#solve">解決できること</a>
+  <a href="#uses">用途</a>
+  <a href="#demo">試す</a>
+  <a href="#screens">画面の例</a>
+  <a href="#features">できること</a>
+  <a href="#start">導入のしかた</a>
+  <a href="#options">指定できる項目</a>
+  <a href="#api">JavaScript から使う</a>
+  <a href="#style">見た目・CSP</a>
+  <a href="#notes">注意点</a>
+  <a href="#faq">よくある質問</a>
+</nav>
+<main>
+
+<h2 id="what">どんなものか</h2>
+<p>WarekiInput は、普通の <code>&lt;input&gt;</code> を「和暦でも西暦でも打てる日付入力欄」に変える JavaScript です。HTML に <code>data-warekiinput</code> と書き足すだけで動きます。</p>
+<p>利用者は、手元の書類に書かれているとおりの形で日付を打てます。欄を離れると和暦の表示に整い、その下に西暦・曜日・満年齢が出ます。フォームから送られる値は <code>2026-12-23</code>（ISO 8601）の形にそろうので、サーバ側のプログラムやデータベースは今のままで使えます。</p>
+<img class="fig" src="img/converge.svg" alt="R8.12.23、令和8年12月23日、令和八年十二月二十三日、全角のＲ８．１２．２３、5081223、20261223、2026/12/23(水) のどれで入力しても、送信される値は 2026-12-23 になる" width="880" height="380">
+
+<h2 id="solve">解決できること</h2>
+<div class="grid">
+  <div class="card"><h3>和暦の人と西暦の人が混ざる</h3><span class="before">これまで: 「西暦で入力してください」と注意書き</span><p>どちらで打っても受け付けます。換算表を見ながら打つ必要がなくなります。</p></div>
+  <div class="card"><h3>カレンダーでさかのぼるのが大変</h3><span class="before">これまで: 生年月日を選ぶのに何十回もクリック</span><p>「S60.4.1」の7文字で済みます。カレンダーから選ぶこともできます。</p></div>
+  <div class="card"><h3>改元の境目の間違い</h3><span class="before">これまで: 昭和64年1月8日がそのまま登録される</span><p>元号の期間を確かめ、「平成元年1月8日？」と正しい候補を出します。</p></div>
+  <div class="card"><h3>「平成35年」と書かれた書類</h3><span class="before">これまで: 手で令和に直す</span><p>改元前に作られた書類の期限も、そのまま打てます。エラーにするか換算するかを選べます。</p></div>
+  <div class="card"><h3>あいまいな入力</h3><span class="before">これまで: 「85/4/1」が西暦85年や昭和85年になる</span><p>決められない入力は勝手に決めず、元号か西暦4桁を付けるよう聞き返します。</p></div>
+  <div class="card"><h3>サーバ側の作り直し</h3><span class="before">これまで: 和暦を受け取る処理を別に書く</span><p>送信される値は <code>2026-12-23</code> の形。受け取る側は変えずに済みます。</p></div>
+</div>
+
+<h2 id="uses">用途</h2>
+<ul>
+  <li><strong>生年月日の入力</strong> … 会員登録、病院・薬局の問診票、保険の申込、自治体の電子申請など。満年齢も表示できます。</li>
+  <li><strong>証明書・保険証の日付</strong> … 交付日・有効期限など、和暦で書かれたものをそのまま写す入力。</li>
+  <li><strong>社内の申請書・人事システム</strong> … 入社日・契約期間など。和暦表示のまま、データは西暦でそろえられます。</li>
+  <li><strong>古い書類のデータ化</strong> … 明治6年（1873年）以降の日付に対応。「平成35年」のような改元前の表記も換算できます。</li>
+  <li><strong>受付窓口での代理入力</strong> … 紙の申込書を見ながら、数字キーだけで「3600401」のように素早く打てます。</li>
+</ul>
+
+<h2 id="demo">試す</h2>
+<p>実際に動いている入力欄です。好きな形で打ってみてください。欄を離れると形が整います。</p>
+<section class="demo" aria-label="生年月日のデモ">
+  <div class="live">
+    <div class="row">
+      <div>
+        <form id="f" onsubmit="return false">
+          <label for="b">生年月日</label>
+          <input id="b" name="birth" data-warekiinput data-age data-max="today" value="S60.4.1">
+        </form>
+        <div class="try" aria-label="入力例">
+          <button type="button" data-v="R8.12.23">R8.12.23</button>
+          <button type="button" data-v="19850401">19850401</button>
+          <button type="button" data-v="3600401">3600401</button>
+          <button type="button" data-v="昭和六十年四月一日">漢数字</button>
+          <button type="button" data-v="Ｈ１．１．８">全角</button>
+          <button type="button" data-v="S64.1.8">S64.1.8（期間外）</button>
+          <button type="button" data-v="85/4/1">85/4/1（あいまい）</button>
+          <button type="button" data-v="R8.2.30">R8.2.30（存在しない）</button>
+          <button type="button" data-v="昨日">昨日</button>
+        </div>
+        <div class="opts">
+          <label>表示 <select id="opt-format"><option>wareki</option><option>short</option><option>kanji</option><option>slash</option><option>iso</option><option>code</option></select></label>
+          <label>送信 <select id="opt-submit"><option>iso</option><option>wareki</option><option>short</option><option>slash</option><option>kanji</option><option>code</option></select></label>
+          <label>年齢 <select id="opt-age"><option value="true">満年齢</option><option value="legal">法律上</option><option value="false">出さない</option></select></label>
+        </div>
+      </div>
+      <pre class="out" id="o" aria-live="polite"></pre>
+    </div>
+  </div>
+  <pre><code>&lt;input name="birth" data-warekiinput data-age data-max="today" value="S60.4.1"&gt;</code></pre>
+</section>
+
+<section class="demo" aria-label="期限のデモ">
+  <div class="live">
+    <label for="k">有効期限（平成のまま書かれた期限を換算する）</label>
+    <input id="k" name="limit" data-warekiinput data-format="short" data-overflow="convert" value="平成35年3月31日">
+  </div>
+  <pre><code>&lt;input name="limit" data-warekiinput data-format="short" data-overflow="convert" value="平成35年3月31日"&gt;</code></pre>
+</section>
+
+<section class="demo" aria-label="範囲のデモ">
+  <div class="live">
+    <label for="a18">18歳以上の方の生年月日</label>
+    <input id="a18" name="adult" data-warekiinput data-max="today-18y" data-age placeholder="例: H20.1.1">
+  </div>
+  <pre><code>&lt;input name="adult" data-warekiinput data-max="today-18y" data-age&gt;</code></pre>
+</section>
+
+<h2 id="screens">画面の例</h2>
+<div class="shots">
+  <figure><figcaption>読み取れたとき<small>西暦・曜日・満年齢を表示</small></figcaption><img src="img/screens/ok.png" alt="昭和60年4月1日と表示され、下に 1985年4月1日（月） 満41歳 と出ている" width="852" height="271" loading="lazy"></figure>
+  <figure><figcaption>入力の途中<small>打っている間に読み取り結果を表示</small></figcaption><img src="img/screens/typing.png" alt="令和八年十二月二十三日と入力中で、下に 2026年12月23日（水） と出ている" width="852" height="271" loading="lazy"></figure>
+  <figure><figcaption>改元の境目を越えたとき<small>正しい候補と「直す」ボタン</small></figcaption><img src="img/screens/era-range.png" alt="S64.1.8 と入力すると、昭和64年1月8日は昭和の期間外です（平成元年1月8日？）と出て、直すボタンがある" width="966" height="287" loading="lazy"></figure>
+  <figure><figcaption>あいまいなとき<small>勝手に決めずに聞き返す</small></figcaption><img src="img/screens/ambiguous.png" alt="85/4/1 と入力すると、元号を付けるか西暦4桁で入力するよう案内が出る" width="925" height="271" loading="lazy"></figure>
+  <figure><figcaption>存在しない日付<small>2月30日など</small></figcaption><img src="img/screens/not-exist.png" alt="R8.2.30 と入力すると、存在しない日付です と出る" width="852" height="271" loading="lazy"></figure>
+  <figure><figcaption>平成35年を換算<small>data-overflow="convert"</small></figcaption><img src="img/screens/convert.png" alt="平成35年3月31日 が R5.3.31 に換算されている" width="852" height="271" loading="lazy"></figure>
+</div>
+
+<h2 id="features">できること</h2>
+<h3>読み取れる書き方</h3>
+<div class="scroll"><table>
+  <thead><tr><th>書き方</th><th>例</th></tr></thead>
+  <tbody>
+    <tr><td>元号のローマ字（大文字・小文字）</td><td><code>R8.12.23</code> <code>h1/1/8</code> <code>S60-4-1</code> <code>R081223</code></td></tr>
+    <tr><td>元号の漢字（正式・1文字）</td><td><code>令和8年12月23日</code> <code>平31.4.30</code> <code>令和元年5月1日</code></td></tr>
+    <tr><td>漢数字</td><td><code>令和八年十二月二十三日</code> <code>二〇二六年一二月二三日</code> <code>二千二十六年…</code></td></tr>
+    <tr><td>全角・空白入り</td><td><code>Ｒ８．１２．２３</code> <code> R8. 12. 23 </code></td></tr>
+    <tr><td>西暦</td><td><code>2026-12-23</code> <code>2026/12/23</code> <code>2026年12月23日</code> <code>20261223</code> <code>2026/12/23(水)</code></td></tr>
+    <tr><td>7桁コード（GYYMMDD）</td><td><code>5081223</code>（先頭 1=明治 2=大正 3=昭和 4=平成 5=令和）</td></tr>
+    <tr><td>ことば</td><td><code>今日</code> <code>本日</code> <code>昨日</code> <code>一昨日</code> <code>明日</code> <code>明後日</code>（ひらがなも可）</td></tr>
+    <tr><td>月日だけ（設定したとき）</td><td><code>12/23</code> → 今年の12月23日</td></tr>
+  </tbody>
+</table></div>
+<h3>そのほか</h3>
+<ul>
+  <li>改元の境目を確かめ、期間外の日付には正しい候補と「直す」ボタンを出す</li>
+  <li>「平成35年」のような改元前の表記を、エラーにするか換算するかを選べる</li>
+  <li>あいまいな入力（<code>85/4/1</code>・<code>850401</code>）は聞き返す</li>
+  <li>欄の下に、西暦（または和暦）・曜日・満年齢を表示。法律上の年齢（誕生日の前日に加算）も選べる</li>
+  <li>入力できる範囲を <code>today-18y</code>（18年前の今日）や <code>today+30d</code> のように今日からの相対で指定できる</li>
+  <li>カレンダーからも選べる。↑↓キーで1日ずつ動かせる</li>
+  <li>送信する値の形を選べる（ISO・和暦・7桁コードなど）</li>
+  <li>ブラウザ標準の入力チェック（<code>required</code>・<code>setCustomValidity</code>）と連動。画面読み上げにも配慮（<code>aria-invalid</code>・<code>aria-describedby</code>・<code>aria-live</code>）</li>
+  <li>HTMX などで後から追加した欄にも自動で取り付く。フォームのリセットにも対応</li>
+  <li>TypeScript の型定義つき。Content-Security-Policy を設定したページでも使える</li>
+</ul>
+
+<h2 id="start">導入のしかた</h2>
+<img class="fig" src="img/flow.svg" alt="1 読み込む: warekiinput.js を置き、script を1行足す。2 印を付ける: input に data-warekiinput と書く。3 そのまま送信: 送られる値は 2026-12-23 の形にそろう" width="960" height="170">
+<ol class="steps" style="margin-top:1.5rem">
+  <li><strong>ファイルを置く</strong><br>
+    <a href="warekiinput.min.js" download>warekiinput.min.js</a> をダウンロードして、サイトの中に置きます（<a href="https://github.com/monou-jp/warekiinput/releases">Releases</a> からも取得できます）。</li>
+  <li><strong>読み込んで、印を付ける</strong>
+<pre><code>&lt;form action="/register" method="post"&gt;
+  &lt;label for="birth"&gt;生年月日&lt;/label&gt;
+  &lt;input id="birth" name="birth" data-warekiinput data-age data-max="today" required&gt;
+  &lt;button&gt;送信&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;script src="/js/warekiinput.min.js" defer&gt;&lt;/script&gt;</code></pre></li>
+  <li><strong>送信された値を受け取る</strong><br>サーバには <code>birth=1985-04-01</code> のように届きます。いつもどおり日付として受け取ってください。</li>
+</ol>
+
+<h3>CDN から読み込む</h3>
+<p>ファイルを置かずに、jsDelivr から読み込むこともできます。版を固定して使ってください。</p>
+<pre><code>&lt;script src="https://cdn.jsdelivr.net/gh/monou-jp/warekiinput@v1.1.0/dist/warekiinput.min.js" defer&gt;&lt;/script&gt;</code></pre>
+<p class="note">業務システムや、外部に接続できない環境では、ファイルを置く方法を使ってください。CDN を使う場合は <code>integrity</code>（SRI）の指定もおすすめします。値は <a href="https://github.com/monou-jp/warekiinput#cdn">README</a> に載せています。</p>
+
+<h3>npm で入れる（GitHub から）</h3>
+<pre><code>npm install github:monou-jp/warekiinput#v1.1.0</code></pre>
+<pre><code>// バンドラ（Vite・webpack など）
+import WarekiInput from 'warekiinput';
+WarekiInput.parse('R8.12.23').iso; // '2026-12-23'</code></pre>
+
+<h3>手元で動かして確かめる</h3>
+<pre><code>git clone https://github.com/monou-jp/warekiinput.git
+cd warekiinput
+npm install
+npm test          # テスト
+npm run serve     # http://127.0.0.1:8080/examples/ でサンプルが開ける</code></pre>
+
+<h2 id="options">指定できる項目</h2>
+<p><code>&lt;input&gt;</code> に <code>data-</code> で書きます。JavaScript の <code>WarekiInput.mount(input, { ... })</code> でも同じ名前（キャメルケース）で指定できます。</p>
+<div class="scroll"><table>
+  <thead><tr><th>指定</th><th>既定値</th><th>内容</th></tr></thead>
+  <tbody>
+    <tr><td><code>data-format</code></td><td><code>wareki</code></td><td>欄での表示。<code>wareki</code>（令和8年12月23日） <code>short</code>（R8.12.23） <code>slash</code>（2026/12/23） <code>kanji</code>（2026年12月23日） <code>iso</code>（2026-12-23） <code>code</code>（5081223）</td></tr>
+    <tr><td><code>data-submit</code></td><td><code>iso</code></td><td>送信する値の形。上と同じものを選べる</td></tr>
+    <tr><td><code>data-min</code> / <code>data-max</code></td><td>なし</td><td><code>2026-01-01</code> の形、<code>today</code>、または今日からの相対 <code>today-18y</code> <code>today+30d</code> <code>today-6m</code>（y=年 m=月 d=日）</td></tr>
+    <tr><td><code>data-overflow</code></td><td><code>suggest</code></td><td><code>convert</code>: 平成35年などを、そのまま正しい年に換算する</td></tr>
+    <tr><td><code>data-no-year</code></td><td><code>error</code></td><td><code>current</code>: 月日だけの入力を今年とみなす</td></tr>
+    <tr><td><code>data-age</code></td><td>出さない</td><td>付けると満年齢を出す。<code>legal</code> で法律上の年齢（誕生日の前日に加算）</td></tr>
+    <tr><td><code>data-picker</code></td><td><code>true</code></td><td><code>false</code> でカレンダーのボタンを出さない</td></tr>
+    <tr><td><code>data-hint</code></td><td><code>true</code></td><td><code>false</code> で欄の下の補足を出さない</td></tr>
+  </tbody>
+</table></div>
+<h3>ページ全体の設定</h3>
+<p>読み込む前に <code>window.WAREKIINPUT_CONFIG</code> を置くと、すべての欄の既定値を変えられます。</p>
+<pre><code>&lt;script&gt;
+  window.WAREKIINPUT_CONFIG = {
+    format: 'short',      // すべての欄の既定値（上の表の項目）
+    autoInit: false,      // 自動で取り付けない（WarekiInput.init() を自分で呼ぶ）
+    css: false,           // CSS を埋め込まない（dist/warekiinput.css を読み込む）
+    nonce: '...',         // CSP の nonce
+    pickerLabel: '📅'     // カレンダーボタンの文字
+  };
+&lt;/script&gt;</code></pre>
+
+<h2 id="api">JavaScript から使う</h2>
+<pre><code>WarekiInput.parse('S60.4.1');              // { ok: true, iso: '1985-04-01', era: '昭和' }
+WarekiInput.parse('S64.1.8');              // { ok: false, code: 'era-range', suggestion: '1989-01-08', message: '…' }
+WarekiInput.parse('2008-12-24', { max: 'today-18y' });   // 範囲の確認もできる
+
+WarekiInput.format('2026-12-23', 'short'); // 'R8.12.23'
+WarekiInput.parts('2026-12-23');           // { era: '令和', key: 'R', year: 8, month: 12, day: 23, weekday: '水', … }
+WarekiInput.age('1985-04-01');             // 満年齢
+WarekiInput.age('2000-04-01', '2026-03-31', true); // 法律上の年齢 → 26
+WarekiInput.resolveDate('today-18y');      // 18年前の今日（ISO 形式）
+
+// 入力欄
+const field = WarekiInput.mount(document.querySelector('#birth'), { format: 'short' });
+field.setValue('今日');
+field.getValue();                          // '2026-12-23'
+field.setOptions({ max: 'today' });
+field.destroy();                           // 元の &lt;input&gt; に戻す
+
+input.addEventListener('warekiinput:change', (e) =&gt; {
+  console.log(e.detail.iso, e.detail.value, e.detail.result);
+});</code></pre>
+<h3>エラーの種類（<code>code</code>）</h3>
+<div class="scroll"><table>
+  <thead><tr><th>code</th><th>内容</th></tr></thead>
+  <tbody>
+    <tr><td><code>empty</code></td><td>空</td></tr>
+    <tr><td><code>format</code></td><td>日付として読み取れない</td></tr>
+    <tr><td><code>ambiguous</code></td><td>元号がなく、年が2桁などで決められない</td></tr>
+    <tr><td><code>no-year</code></td><td>月日だけで年がない</td></tr>
+    <tr><td><code>not-exist</code></td><td>2月30日など、存在しない日付</td></tr>
+    <tr><td><code>era-range</code></td><td>元号の期間外（<code>suggestion</code> に正しい候補）</td></tr>
+    <tr><td><code>too-old</code></td><td>1873年1月1日より前</td></tr>
+    <tr><td><code>min</code> / <code>max</code></td><td>範囲外</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="style">見た目・CSP</h2>
+<p>色は CSS 変数で変えられます。クラス名（<code>.warekiinput</code> <code>.warekiinput-btn</code> <code>.warekiinput-hint</code>）に直接スタイルを当ててもかまいません。</p>
+<pre><code>:root {
+  --warekiinput-border: #8a95a3;     /* ボタンの枠 */
+  --warekiinput-btn-bg: #fff;        /* ボタンの背景 */
+  --warekiinput-btn-color: #1c2733;  /* ボタンの文字 */
+  --warekiinput-hint: #44515f;       /* 補足の文字 */
+  --warekiinput-error: #b3261e;      /* エラーの文字 */
+}</code></pre>
+<p>Content-Security-Policy で <code>style-src</code> を制限しているページでは、<code>WAREKIINPUT_CONFIG = { css: false }</code> にして <code>dist/warekiinput.css</code> を読み込むか、<code>nonce</code> を指定してください。</p>
+
+<h2 id="notes">注意点</h2>
+<ul>
+  <li>元の <code>name</code> は隠し項目（<code>type="hidden"</code>）に移します。JavaScript から値を取るときは、<code>warekiinput:change</code> イベントか <code>FormData</code> を使ってください。</li>
+  <li><strong>1873年（明治6年）1月1日より前には対応していません。</strong> 旧暦のため、月日をそのまま西暦にできないためです。</li>
+  <li>改元の当日は、明治45年7月30日と大正元年7月30日のように、両方の書き方を受け付けます。</li>
+  <li>「今日」は日本時間で判断します。</li>
+  <li>満年齢は既定では誕生日の当日に加算します。法律上の年齢が必要なときは <code>data-age="legal"</code> を使ってください。</li>
+  <li>ブラウザ側のチェックは利用者の手助けのためのものです。<strong>サーバ側でも必ず日付のチェックを行ってください。</strong></li>
+</ul>
+<h3>動作環境</h3>
+<p>Chrome・Edge・Firefox・Safari の最近の版を想定しています。Internet Explorer では動きません。自動テストは Node.js（jsdom）で、画面の確認は Chromium 系ブラウザで行っています。</p>
+
+<h2 id="faq">よくある質問</h2>
+<details><summary>サーバ側の変更は必要ですか？</summary><p>いりません。既定では <code>2026-12-23</code> の形で送信します。<code>type="date"</code> の欄と同じ形です。</p></details>
+<details><summary>React や Vue でも使えますか？</summary><p>使えます。描画後に <code>WarekiInput.mount(要素)</code> を呼び、取り外すときに <code>destroy()</code> を呼んでください。値は <code>warekiinput:change</code> イベントで受け取れます。</p></details>
+<details><summary>新しい元号になったら？</summary><p>元号の一覧（<code>WarekiInput.eras</code>）に追加した版を公開します。それまでの間も、西暦での入力はそのまま使えます。</p></details>
+<details><summary>入力した内容はどこかに送られますか？</summary><p>送られません。すべてブラウザの中で処理し、外部との通信は行いません。</p></details>
+<details><summary>type="date" の欄に付けてもいいですか？</summary><p>付けられます。和暦を打てるよう、自動で文字の欄に切り替えます（<code>destroy()</code> で元に戻ります）。</p></details>
+
+</main>
+</div>
+
+<footer>
+  <div class="w">
+    <p>WarekiInput — <a href="https://github.com/monou-jp/warekiinput/blob/main/LICENSE">BSD 3-Clause License</a> ／ 制作: <a href="https://monou.jp">門王</a> ／ <a href="https://github.com/monou-jp/warekiinput">GitHub</a></p>
+    <p>ヘッダー写真: <a href="https://unsplash.com/photos/tax-forms-and-coffee-on-desk-8DEDp6S93Po?utm_source=warekiinput&amp;utm_medium=referral">Kelly Sikkema</a> on <a href="https://unsplash.com/?utm_source=warekiinput&amp;utm_medium=referral">Unsplash</a></p>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var b = document.getElementById('b'), o = document.getElementById('o'), f = document.getElementById('f');
+  var field = WarekiInput.mount(b), last = null;
+  function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
+  function show(r) {
+    if (r) last = r;
+    var sent = new FormData(f).get('birth') || '';
+    var res = last ? JSON.stringify(last, function (k, v) { return v == null ? undefined : v; }, 2) : '';
+    o.innerHTML = '<b>送信される値</b>\nbirth=' + esc(sent) + '\n\n<b>WarekiInput.parse の結果</b>\n' + esc(res);
+  }
+  b.addEventListener('warekiinput:change', function (e) { show(e.detail.result); });
+  b.addEventListener('input', function () { show(field.parse(b.value)); });
+  b.addEventListener('blur', function () { show(field.parse(b.value)); });
+  document.querySelectorAll('[data-v]').forEach(function (x) {
+    x.addEventListener('click', function () { field.setValue(x.getAttribute('data-v')); show(field.parse(b.value)); });
+  });
+  function opt(id, key, conv) {
+    document.getElementById(id).addEventListener('change', function (e) {
+      var o2 = {}; o2[key] = conv ? conv(e.target.value) : e.target.value;
+      field.setOptions(o2); show(field.parse(b.value));
+    });
+  }
+  opt('opt-format', 'format'); opt('opt-submit', 'submit');
+  opt('opt-age', 'age', function (v) { return v === 'legal' ? 'legal' : v === 'true'; });
+  show(field.parse(b.value));
+});
+</script>
+</body>
+</html>

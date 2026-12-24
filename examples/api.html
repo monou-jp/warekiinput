@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript から使う | WarekiInput サンプル</title>
+<link rel="stylesheet" href="style.css">
+<script>window.WAREKIINPUT_CONFIG = { autoInit: false };</script>
+<script src="../dist/warekiinput.js"></script>
+</head>
+<body>
+<nav><a href="index.html">← 一覧</a></nav>
+<h1>JavaScript から使う</h1>
+<p class="note">このページは <code>autoInit: false</code> で読み込み、自分で取り付けています。</p>
+
+<h2>WarekiInput.parse</h2>
+<label for="q">好きな文字を入れてください</label>
+<input id="q" value="S64.1.8">
+<output id="parsed"></output>
+
+<h2>mount / setValue / destroy</h2>
+<label for="m">対象の欄</label>
+<input id="m" name="m" value="R8.12.23">
+<p>
+  <button type="button" class="main" id="do-mount">取り付ける</button>
+  <button type="button" class="main" id="do-set">今日にする</button>
+  <button type="button" class="main" id="do-destroy">外す</button>
+</p>
+<output id="log"></output>
+
+<script>
+  const q = document.getElementById('q'), parsed = document.getElementById('parsed');
+  const run = () => {
+    const r = WarekiInput.parse(q.value);
+    let text = JSON.stringify(r, null, 2);
+    if (r.ok) {
+      text += '\n\n' + ['wareki', 'short', 'kanji', 'code'].map((s) => s + ': ' + WarekiInput.format(r.iso, s)).join('\n');
+      text += '\nparts: ' + JSON.stringify(WarekiInput.parts(r.iso));
+    }
+    parsed.textContent = text;
+  };
+  q.addEventListener('input', run); run();
+
+  const m = document.getElementById('m'), log = document.getElementById('log');
+  const say = (s) => { log.textContent = s + '\n' + log.textContent; };
+  m.addEventListener('warekiinput:change', (e) => say('warekiinput:change ' + JSON.stringify({ iso: e.detail.iso, value: e.detail.value })));
+  document.getElementById('do-mount').onclick = () => { WarekiInput.mount(m, { format: 'short', age: true }); say('mount'); };
+  document.getElementById('do-set').onclick = () => { WarekiInput.mount(m).setValue('今日'); say('setValue(今日)'); };
+  document.getElementById('do-destroy').onclick = () => { if (m.__warekiinput) { m.__warekiinput.destroy(); say('destroy → value=' + m.value); } };
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- インラインのスクリプト・スタイルを禁止したページ -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'">
+<title>CSP | WarekiInput サンプル</title>
+<link rel="stylesheet" href="style.css">
+<!-- CSS を自分で読み込み、埋め込みを止める -->
+<link rel="stylesheet" href="../dist/warekiinput.css">
+<script src="csp-config.js"></script>
+<script src="../dist/warekiinput.js" defer></script>
+</head>
+<body>
+<nav><a href="index.html">← 一覧</a></nav>
+<h1>Content-Security-Policy を設定したページ</h1>
+<p><code>style-src 'self'</code> のようにインラインのスタイルを禁止している場合は、次のどちらかにします。</p>
+<ol>
+<li><code>WAREKIINPUT_CONFIG = { css: false }</code> にして、<code>dist/warekiinput.css</code> を読み込む（このページ）</li>
+<li><code>WAREKIINPUT_CONFIG = { nonce: 'サーバが発行した値' }</code> を指定する</li>
+</ol>
+<label for="b">生年月日</label>
+<input id="b" name="birth" data-warekiinput data-age value="S60.4.1">
+</body>
+</html>

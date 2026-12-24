@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>基本 | WarekiInput サンプル</title>
+<link rel="stylesheet" href="style.css">
+<script src="../dist/warekiinput.js" defer></script>
+</head>
+<body>
+<nav><a href="index.html">← 一覧</a></nav>
+<h1>基本: フォームに置いて送信する</h1>
+<p>欄に <code>data-warekiinput</code> を付けるだけです。送信される値は <code>2026-12-23</code> の形にそろいます。</p>
+<form action="/echo" method="post">
+  <label for="name">氏名</label>
+  <input id="name" name="name" value="山田 花子">
+
+  <label for="birth">生年月日</label>
+  <input id="birth" name="birth" data-warekiinput data-age data-max="today" required placeholder="例: S60.4.1 / 19850401">
+
+  <label for="start">入社日</label>
+  <input id="start" name="start" data-warekiinput data-format="short" value="R2.4.1">
+
+  <button class="main">送信する</button>
+  <button type="reset" class="main">元に戻す</button>
+</form>
+<h2>送信される値（FormData）</h2>
+<output id="out"></output>
+<script>
+  const form = document.querySelector('form'), out = document.getElementById('out');
+  const show = () => { out.textContent = JSON.stringify(Object.fromEntries(new FormData(form)), null, 2); };
+  form.addEventListener('warekiinput:change', show);
+  form.addEventListener('input', show);
+  form.addEventListener('reset', () => setTimeout(show, 10));
+  document.addEventListener('DOMContentLoaded', () => setTimeout(show, 0));
+</script>
+</body>
+</html>

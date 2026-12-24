@@ -1,0 +1,38 @@
+name: 不具合の報告
+description: 読み取り結果がおかしい、表示が崩れるなど
+labels: [bug]
+body:
+  - type: input
+    id: input
+    attributes:
+      label: 入力した文字
+      placeholder: 例) S64.1.8
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期待した結果と、実際の結果
+      placeholder: |
+        期待: 平成元年1月8日の候補が出る
+        実際: 読み取れません と出る
+    validations:
+      required: true
+  - type: input
+    id: attrs
+    attributes:
+      label: 指定した data- 属性・設定
+      placeholder: 例) data-format="short" data-max="today"
+  - type: input
+    id: version
+    attributes:
+      label: WarekiInput の版
+      placeholder: 例) 1.1.0（WarekiInput.version で確認できます）
+  - type: input
+    id: browser
+    attributes:
+      label: ブラウザと版
+      placeholder: 例) Chrome 140 / Windows 11
+  - type: markdown
+    attributes:
+      value: セキュリティに関わる問題は、ここではなく SECURITY.md の方法で連絡してください。

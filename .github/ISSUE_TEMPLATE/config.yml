@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: セキュリティの問題を報告する
+    url: https://github.com/monou-jp/warekiinput/security/advisories/new
+    about: 公開の Issue には書かず、こちらから連絡してください
+  - name: 紹介ページ・デモ
+    url: https://monou-jp.github.io/warekiinput/
+    about: 使い方や指定できる項目はこちら

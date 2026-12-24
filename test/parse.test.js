@@ -1,5 +1,5 @@
 const test = require('node:test'), assert = require('node:assert/strict');
-const W = require('../warekiinput.js');
+const W = require('../src/warekiinput.js');
 const iso = (s, o) => W.parse(s, o).iso, code = (s, o) => W.parse(s, o).code;
 
 test('いろいろな書き方を読む', () => {
@@ -27,4 +27,33 @@ test('今日・昨日、範囲、書式、年齢', () => {
 });
 test('全日付が往復で一致する（1873〜2050年）', () => {
   for (let t = Date.UTC(1873, 0, 1); t < Date.UTC(2050, 0, 1); t += 864e5) { const d = new Date(t).toISOString().slice(0, 10); for (const s of ['wareki', 'short', 'code', 'slash']) if (iso(W.format(d, s)) !== d) assert.fail(d + ' ' + s); }
+});
+test('漢数字（千・零）、曜日の書き方、長すぎる入力', () => {
+  assert.equal(iso('二千二十六年十二月二十三日'), '2026-12-23'); assert.equal(iso('二〇二六年十二月二十三日'), '2026-12-23'); assert.equal(iso('平成三十一年四月三十日'), '2019-04-30');
+  assert.equal(iso('2026/12/23(水曜日)'), '2026-12-23'); assert.equal(iso('2026/12/23（水曜）'), '2026-12-23');
+  assert.equal(code('2'.repeat(100)), 'format'); assert.equal(code('R8.12.23' + ' '.repeat(80)), 'format');
+  assert.equal(code('850401'), 'ambiguous'); assert.equal(code(null), 'empty'); assert.equal(code(undefined), 'empty'); assert.equal(iso(20261223), '2026-12-23');
+});
+test('相対日付（today±N）での範囲指定', () => {
+  const T = '2026-12-23';
+  assert.equal(W.resolveDate('today', T), T); assert.equal(W.resolveDate('today+7d', T), '2026-12-30'); assert.equal(W.resolveDate('today-18y', T), '2008-12-23');
+  assert.equal(W.resolveDate('today-1m', '2026-03-31'), '2026-02-28'); assert.equal(W.resolveDate('today-18y', '2024-02-29'), '2006-02-28'); assert.equal(W.resolveDate('today+1m', '2026-12-15'), '2027-01-15');
+  assert.equal(W.resolveDate('2026-02-30'), null); assert.equal(W.resolveDate('tomorrow'), null); assert.equal(W.resolveDate(''), null);
+  assert.equal(code('2008-12-24', { max: 'today-18y', today: T }), 'max'); assert.equal(iso('2008-12-23', { max: 'today-18y', today: T }), '2008-12-23');
+  assert.equal(code('2026-12-24', { max: 'today', today: T }), 'max'); assert.equal(iso('明日', { min: 'today', today: T }), '2026-12-24');
+});
+test('部品・曜日・法律上の年齢・不正な値', () => {
+  assert.deepEqual(W.parts('2026-12-23'), { era: '令和', key: 'R', year: 8, westernYear: 2026, month: 12, day: 23, weekday: '水' });
+  assert.equal(W.parts('1989-01-07').era, '昭和'); assert.equal(W.parts('2026-02-30'), null); assert.equal(W.weekday('2026-12-23'), '水');
+  assert.equal(W.age('2000-04-01', '2026-03-31'), 25); assert.equal(W.age('2000-04-01', '2026-03-31', true), 26); assert.equal(W.age('2000-04-02', '2026-03-31', true), 25);
+  assert.ok(Number.isNaN(W.age('x'))); assert.equal(W.format('2026-13-01', 'iso'), ''); assert.equal(W.format('2026-02-29'), ''); assert.equal(W.format(null), '');
+});
+test('設定の __proto__ で Object.prototype を汚さない', () => {
+  W.parse('R8.12.23', JSON.parse('{"__proto__":{"polluted":1}}'));
+  assert.equal({}.polluted, undefined);
+});
+test('圧縮版も同じ結果を返す', () => {
+  const M = require('../dist/warekiinput.min.js');
+  for (const s of ['R8.12.23', 'S64.1.8', '85/4/1', '令和元年5月1日', '二千二十六年十二月二十三日']) assert.deepEqual(M.parse(s), W.parse(s), s);
+  assert.equal(M.version, require('../package.json').version);
 });

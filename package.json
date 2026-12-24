@@ -1,22 +1,55 @@
 {
   "name": "warekiinput",
-  "version": "1.0.0",
-  "description": "和暦でも西暦でも打てる日付入力欄",
-  "main": "warekiinput.js",
-  "unpkg": "warekiinput.min.js",
-  "jsdelivr": "warekiinput.min.js",
-  "files": [
-    "warekiinput.js",
-    "warekiinput.min.js"
+  "version": "1.1.0",
+  "description": "和暦でも西暦でも打てる日付入力欄。R8.12.23・S60/4/1・19850401 のどれでも同じ日付として受け取り、2026-12-23 の形で送信します。",
+  "keywords": [
+    "wareki",
+    "japanese-calendar",
+    "date-input",
+    "和暦",
+    "元号",
+    "令和",
+    "date",
+    "form",
+    "input",
+    "japanese"
   ],
-  "scripts": {
-    "test": "node --test"
+  "homepage": "https://monou-jp.github.io/warekiinput/",
+  "bugs": {
+    "url": "https://github.com/monou-jp/warekiinput/issues"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/monou-jp/warekiinput.git"
   },
-  "homepage": "https://monou-jp.github.io/warekiinput/",
+  "license": "BSD-3-Clause",
   "author": "門王 (https://monou.jp)",
-  "license": "BSD-3-Clause"
+  "main": "dist/warekiinput.js",
+  "types": "dist/warekiinput.d.ts",
+  "unpkg": "dist/warekiinput.min.js",
+  "jsdelivr": "dist/warekiinput.min.js",
+  "exports": {
+    ".": {
+      "types": "./dist/warekiinput.d.ts",
+      "default": "./dist/warekiinput.js"
+    },
+    "./min": "./dist/warekiinput.min.js",
+    "./css": "./dist/warekiinput.css",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": true,
+  "files": [
+    "dist/"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test \"test/*.test.js\"",
+    "check": "node scripts/build.mjs --check && node --test \"test/*.test.js\"",
+    "prepublishOnly": "npm run check",
+    "serve": "node scripts/serve.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^31.3.0",
+    "terser": "^5.51.4"
+  }
 }

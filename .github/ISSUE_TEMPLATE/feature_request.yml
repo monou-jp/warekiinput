@@ -1,0 +1,15 @@
+name: 機能の提案
+description: 読み取れる書き方を増やしたい、指定できる項目を増やしたいなど
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 困っていること・使いたい場面
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: こうなるとよい
+      placeholder: 例) data-format="slash" で 2026/12/23 のように 0 埋めしたい

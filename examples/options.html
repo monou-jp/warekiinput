@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>指定できる項目 | WarekiInput サンプル</title>
+<link rel="stylesheet" href="style.css">
+<script src="../dist/warekiinput.js" defer></script>
+</head>
+<body>
+<nav><a href="index.html">← 一覧</a></nav>
+<h1>指定できる項目</h1>
+
+<h2>表示の形（data-format）</h2>
+<label for="f1">wareki（既定）</label><input id="f1" data-warekiinput value="2026-12-23">
+<label for="f2">short</label><input id="f2" data-warekiinput data-format="short" value="2026-12-23">
+<label for="f3">kanji</label><input id="f3" data-warekiinput data-format="kanji" value="2026-12-23">
+<label for="f4">code（7桁）</label><input id="f4" data-warekiinput data-format="code" value="2026-12-23">
+
+<h2>範囲（data-min / data-max）</h2>
+<label for="r1">18歳以上（data-max="today-18y"）</label><input id="r1" data-warekiinput data-max="today-18y" data-age>
+<label for="r2">今日から30日以内（data-min="today" data-max="today+30d"）</label><input id="r2" data-warekiinput data-min="today" data-max="today+30d">
+
+<h2>年齢（data-age）</h2>
+<label for="a1">満年齢（誕生日当日に加算）</label><input id="a1" data-warekiinput data-age value="2000-04-01">
+<label for="a2">法律上の年齢（誕生日の前日に加算 / data-age="legal"）</label><input id="a2" data-warekiinput data-age="legal" value="2000-04-01">
+
+<h2>期間外の元号（data-overflow）</h2>
+<label for="o1">suggest（既定）: 聞き返す</label><input id="o1" data-warekiinput value="平成35年3月31日">
+<label for="o2">convert: そのまま換算</label><input id="o2" data-warekiinput data-overflow="convert" value="平成35年3月31日">
+
+<h2>月日だけの入力（data-no-year）</h2>
+<label for="y1">current: 今年とみなす</label><input id="y1" data-warekiinput data-no-year="current" placeholder="例: 4/1">
+
+<h2>部品を出さない</h2>
+<label for="p1">data-picker="false" data-hint="false"</label><input id="p1" data-warekiinput data-picker="false" data-hint="false" value="R8.12.23">
+</body>
+</html>

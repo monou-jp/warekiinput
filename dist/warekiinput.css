@@ -1,0 +1,10 @@
+/*! WarekiInput v1.1.0 | BSD-3-Clause | WAREKIINPUT_CONFIG = { css: false } のときに読み込んでください */
+.warekiinput{display:inline-flex;flex-direction:column;gap:.25em;vertical-align:top;position:relative}
+.warekiinput-row{display:flex;gap:.35em;align-items:stretch}
+.warekiinput-row>input:first-child{flex:1;min-width:0}
+.warekiinput-btn{padding:0 .7em;min-width:2.75em;font:inherit;border:1px solid var(--warekiinput-border,#8a95a3);border-radius:.35em;background:var(--warekiinput-btn-bg,#fff);color:var(--warekiinput-btn-color,#1c2733);cursor:pointer}
+.warekiinput-btn:disabled{opacity:.5;cursor:default}
+.warekiinput-pick{position:absolute;right:0;top:0;width:2.75em;height:2.2em;opacity:0;pointer-events:none;border:0;padding:0}
+.warekiinput-hint{font-size:.875em;min-height:1.5em;line-height:1.5;color:var(--warekiinput-hint,#44515f)}
+.warekiinput-hint[data-state=error]{color:var(--warekiinput-error,#b3261e)}
+.warekiinput-hint button{font:inherit;margin-left:.4em;padding:.1em .6em;border:1px solid currentColor;border-radius:.3em;background:transparent;color:inherit;cursor:pointer}

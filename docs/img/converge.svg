@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" role="img" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP','Yu Gothic UI',Meiryo,sans-serif">
+  <title>いろいろな書き方の入力が、すべて 2026-12-23 として送信される図</title>
+  <rect width="880" height="380" fill="#fff"/>
+  <g font-size="19" fill="#1b2a36">
+    <g font-family="Consolas,Menlo,monospace">
+      <rect x="20" y="20"  width="300" height="40" rx="20" fill="#f3f6f8" stroke="#c4cfd8"/><text x="170" y="46"  text-anchor="middle">R8.12.23</text>
+      <rect x="20" y="70"  width="300" height="40" rx="20" fill="#f3f6f8" stroke="#c4cfd8"/><text x="170" y="96"  text-anchor="middle">令和8年12月23日</text>
+      <rect x="20" y="120" width="300" height="40" rx="20" fill="#f3f6f8" stroke="#c4cfd8"/><text x="170" y="146" text-anchor="middle">令和八年十二月二十三日</text>
+      <rect x="20" y="170" width="300" height="40" rx="20" fill="#f3f6f8" stroke="#c4cfd8"/><text x="170" y="196" text-anchor="middle">Ｒ８．１２．２３（全角）</text>
+      <rect x="20" y="220" width="300" height="40" rx="20" fill="#f3f6f8" stroke="#c4cfd8"/><text x="170" y="246" text-anchor="middle">5081223（7桁コード）</text>
+      <rect x="20" y="270" width="300" height="40" rx="20" fill="#f3f6f8" stroke="#c4cfd8"/><text x="170" y="296" text-anchor="middle">20261223</text>
+      <rect x="20" y="320" width="300" height="40" rx="20" fill="#f3f6f8" stroke="#c4cfd8"/><text x="170" y="346" text-anchor="middle">2026/12/23(水)</text>
+    </g>
+  </g>
+  <g fill="none" stroke="#0b5c7a" stroke-width="2" opacity=".55">
+    <path d="M320 40 C 420 40, 430 190, 520 190"/>
+    <path d="M320 90 C 420 90, 430 190, 520 190"/>
+    <path d="M320 140 C 420 140, 430 190, 520 190"/>
+    <path d="M320 190 L 520 190"/>
+    <path d="M320 240 C 420 240, 430 190, 520 190"/>
+    <path d="M320 290 C 420 290, 430 190, 520 190"/>
+    <path d="M320 340 C 420 340, 430 190, 520 190"/>
+  </g>
+  <rect x="520" y="110" width="340" height="160" rx="14" fill="#0b5c7a"/>
+  <text x="690" y="152" text-anchor="middle" font-size="17" fill="#d7e9f0">送信される値</text>
+  <text x="690" y="200" text-anchor="middle" font-size="36" font-weight="700" fill="#fff" font-family="Consolas,Menlo,monospace">2026-12-23</text>
+  <text x="690" y="240" text-anchor="middle" font-size="16" fill="#d7e9f0">受け取る側の変更はいりません</text>
+</svg>
